@@ -12,7 +12,15 @@ const saveProfile= async (profile) =>{
             avatar_url,
             score
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?) AS new
+    ON DUPLICATE KEY UPDATE
+        name = new.name,
+        followers = new.followers,
+        following = new.following,
+        public_repos = new.public_repos,
+        github_url = new.github_url,
+        avatar_url = new.avatar_url,
+        score = new.score
     `;
     const [result] = await db.query(sql,[
         profile.username,
