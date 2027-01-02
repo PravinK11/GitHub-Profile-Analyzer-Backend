@@ -14,13 +14,13 @@ const saveProfile= async (profile) =>{
         )
         VALUES (?, ?, ?, ?, ?, ?, ?, ?) AS new
     ON DUPLICATE KEY UPDATE
-        name = new.name,
-        followers = new.followers,
-        following = new.following,
-        public_repos = new.public_repos,
-        github_url = new.github_url,
-        avatar_url = new.avatar_url,
-        score = new.score
+        name = VALUES(name),
+    followers = VALUES(followers),
+    following = VALUES(following),
+    public_repos = VALUES(public_repos),
+    github_url = VALUES(github_url),
+    avatar_url = VALUES(avatar_url),
+    score = VALUES(score)
     `;
     const [result] = await db.query(sql,[
         profile.username,
@@ -40,12 +40,19 @@ const getAllProfiles= async()=>{
     console.log(rows);
 }
 
-const getProfileByUsername= async(username)=>{
-//    const {username} = req.body;
-    const rows = await db.query("select * from profile where username=?",[username]) ;
-    return rows[0] ;
+// const getProfileByUsername= async(username)=>{
+// //    const {username} = req.body;
+//     const rows = await db.query("select * from profile where username=?",[username]) ;
+//     return rows[0] ;
     
-}
+// }
+const getProfileByUsername = async (username) => {
+    const [rows] = await db.query(
+        "SELECT * FROM profile WHERE username = ?",
+        [username]
+    );
+    return rows[0] || null;
+};
 
 
 module.exports= {saveProfile , getAllProfiles, getProfileByUsername}

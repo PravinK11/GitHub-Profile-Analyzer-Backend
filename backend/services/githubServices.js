@@ -1,5 +1,5 @@
 const axios= require("axios");
-const githubModel = require("../model/githubModel");
+const githubModel = require("../model/gitHubModel");
 
 
 const getProfile= async (username) =>{

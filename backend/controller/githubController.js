@@ -37,9 +37,14 @@ const getProfileByUsername = async (req, res) => {
         const profile =
             await githubServices.getProfileByUsername(username);
 
-        res.status(201).json(profile);
+        if (!profile) {
+            return res.status(404).json({
+                message: "Profile not found"
+            });
+        }
 
-    } catch (error) {
+        res.status(200).json(profile);
+    }catch (error) {
         res.status(500).json({
             message: error.message
         });
